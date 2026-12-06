@@ -1,7 +1,3 @@
- 
-# User Registration
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,17 +17,39 @@
         <input type="text" name="name" placeholder="Enter your name">
         <br><br>
 
+        @error('name')
+            {{$message}}
+            <br><br>
+        @enderror
+
         <label>Email:</label>
         <input type="email" name="email" placeholder="Enter your email">
         <br><br>
+
+         @error('email')
+            {{$message}}
+            <br>
+            <br>
+        @enderror
 
         <label>Password:</label>
         <input type="password" name="password" placeholder="Enter your password">
         <br><br>
 
+         @error('password')
+            {{$message}}
+            <br>
+            <br>
+        @enderror
+
         <label>Confirm Password:</label>
-        <input type="password" name="password_confirmation" placeholder="Confirm your password">
+        <input type="password" name="confirm_password" placeholder="Confirm your password">
         <br><br>
+
+         @error('confirm_password')
+            {{$message}}
+            <br>
+        @enderror
 
         <button type="submit">Register</button>
 
@@ -39,4 +57,3 @@
 
 </body>
 </html>
-```
