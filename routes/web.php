@@ -17,3 +17,6 @@ Route::post('/register', [AuthController::class, 'store']);
 
 // login form
 Route::get('/login', [AuthController::class, 'showLoginForm']);
+
+// Login
+Route::post('/login', [AuthController::class, 'login']);

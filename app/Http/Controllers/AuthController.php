@@ -54,9 +54,20 @@ class AuthController extends Controller
         return view('login');
     }
 
-    function login(){
+    // USER LOGIN
+    function login(Request $req){
+
+        $validatedData = $req->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'min:5']
+        ],[
+            'email.required' => 'Email is Required',
+            'email.email' => 'Enter Correct Email',
+            'password.required' => "Password is Required",
+            'password.min' => "Password Length Should Be 5 or Greater than 5"
+        ]);
     
-    
+
 
 
 

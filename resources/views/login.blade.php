@@ -19,6 +19,10 @@
             name="email"
             placeholder="Enter your email"
         >
+
+        @error('email')
+            {{$message}}
+        @enderror
         <br><br>
 
         <label>Password:</label>
@@ -28,6 +32,10 @@
             placeholder="Enter your password"
         >
         <br><br>
+
+         @error('password')
+            {{$message}}
+        @enderror
 
         <button type="submit">Login</button>
     </form>
