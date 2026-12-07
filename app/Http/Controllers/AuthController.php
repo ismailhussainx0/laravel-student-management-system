@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\User;
 
+use Illuminate\Support\Facades\Auth;
+
 class AuthController extends Controller
 {
     //register form 
@@ -65,6 +67,11 @@ class AuthController extends Controller
             'email.email' => 'Enter Correct Email',
             'password.required' => "Password is Required",
             'password.min' => "Password Length Should Be 5 or Greater than 5"
+        ]);
+
+        Auth::attempt([
+            'email' => $validatedData['email'],
+            'password' => $validatedData['password']
         ]);
     
 
