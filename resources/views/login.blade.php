@@ -20,6 +20,10 @@
             placeholder="Enter your email"
         >
 
+        @error('login')
+            {{$message}}
+        @enderror
+
         @error('email')
             {{$message}}
         @enderror
@@ -32,6 +36,10 @@
             placeholder="Enter your password"
         >
         <br><br>
+
+        @error('login')
+            {{$message}}
+        @enderror
 
          @error('password')
             {{$message}}

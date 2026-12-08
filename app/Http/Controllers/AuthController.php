@@ -69,10 +69,23 @@ class AuthController extends Controller
             'password.min' => "Password Length Should Be 5 or Greater than 5"
         ]);
 
-        Auth::attempt([
+        // Check Credentials
+       $authenticate =  Auth::attempt([
             'email' => $validatedData['email'],
             'password' => $validatedData['password']
         ]);
+
+        if($authenticate){
+
+            return redirect('/dashboard');
+
+        }else{
+
+            return redirect('/login')->withErrors([
+                'login' => 'Email or Password is Incorrect'
+            ]);
+
+        }
     
 
 
