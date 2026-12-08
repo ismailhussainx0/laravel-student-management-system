@@ -71,12 +71,7 @@ class AuthController extends Controller
         ]);
 
         // Check Credentials
-       $authenticate =  Auth::attempt([
-            'email' => $validatedData['email'],
-            'password' => $validatedData['password']
-        ]);
-
-        if($authenticate){
+        if(Auth::attempt($validatedData)){
 
             return redirect('/dashboard');
 
@@ -92,8 +87,17 @@ class AuthController extends Controller
     }
 
 
+    // LOGOUT
+    function logout(){
+
+        Auth::logout();
+    
+        return redirect('/login');
+
+    }
+
     // Get Dashboard
-    funcTion getDashboard(){
+    function getDashboard(){
         return view('dashboard');
     }
 

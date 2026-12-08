@@ -16,10 +16,13 @@ Route::get('/register', [AuthController::class, 'showRegisterForm']);
 Route::post('/register', [AuthController::class, 'store']);
 
 // login form
-Route::get('/login', [AuthController::class, 'showLoginForm']);
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
 // Login
 Route::post('/login', [AuthController::class, 'login']);
 
+// LOGOUT
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
+
 // dashboard
-Route::get('/dashboard', [AuthController::class, 'getDashboard']);
+Route::get('/dashboard', [AuthController::class, 'getDashboard'])->middleware('auth');
