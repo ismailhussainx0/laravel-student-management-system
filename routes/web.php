@@ -20,3 +20,6 @@ Route::get('/login', [AuthController::class, 'showLoginForm']);
 
 // Login
 Route::post('/login', [AuthController::class, 'login']);
+
+// dashboard
+Route::get('/dashboard', [AuthController::class, 'getDashboard']);

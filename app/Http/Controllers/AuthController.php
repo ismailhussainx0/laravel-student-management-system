@@ -56,6 +56,7 @@ class AuthController extends Controller
         return view('login');
     }
 
+
     // USER LOGIN
     function login(Request $req){
 
@@ -86,11 +87,14 @@ class AuthController extends Controller
             ]);
 
         }
-    
 
 
+    }
 
 
+    // Get Dashboard
+    funcTion getDashboard(){
+        return view('dashboard');
     }
 
 }
