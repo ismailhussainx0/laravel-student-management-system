@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Models\Student;
+
 class StudentController extends Controller
 {
 
@@ -17,15 +19,17 @@ class StudentController extends Controller
     public function store(Request $req){
 
 $validatedData =  $req->validate([
-            'name' => ['required', 'min:3', 'max:50'],
-            'email' => ['required', 'email', 'unique:students,email'],
-            'phone' => ['required', 'digits:11'],
-            'course' => ['required'],
-            'batch' => ['required']
-        ]);
+                    'name' => ['required', 'min:3', 'max:50'],
+                    'email' => ['required', 'email', 'unique:students,email'],
+                    'phone' => ['required', 'digits:11'],
+                    'course' => ['required'],
+                    'batch' => ['required']
+                 ]);
 
 
+        Student::create($validatedData);
 
+        return redirect('/students');
 
 
     }
