@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>dashboard</h1>
+    <h1>Welcome, {{ $user->name }} </h1>
 
     <form action="/logout" method="POST">
     @csrf

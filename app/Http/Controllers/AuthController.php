@@ -98,7 +98,13 @@ class AuthController extends Controller
 
     // Get Dashboard
     function getDashboard(){
-        return view('dashboard');
+
+        $user = Auth::user();
+
+
+
+
+        return view('dashboard', compact('user'));
     }
 
 }
