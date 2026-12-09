@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class StudentController extends Controller
+{
+
+    // Get add Student Form
+    public function addStudentForm(){
+        return view('add-student');
+    }
+
+
+    // Store Student Information
+    public function store(Request $req){
+
+$validatedData =  $req->validate([
+            'name' => ['required', 'min:3', 'max:50'],
+            'email' => ['required', 'email', 'unique:students,email'],
+            'phone' => ['required', 'digits:11'],
+            'course' => ['required'],
+            'batch' => ['required']
+        ]);
+
+
+
+
+
+    }
+
+
+
+}

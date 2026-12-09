@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 // Controller import 
 use App\Http\Controllers\AuthController;
 
+// Student Controller import
+use App\Http\Controllers\StudentController;
+
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -26,3 +30,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
 // dashboard
 Route::get('/dashboard', [AuthController::class, 'getDashboard'])->middleware('auth');
+
+// Get Add Student Form
+Route::get('/students', [StudentController::class, 'addStudentForm']);
+
+// Insert Student Data
+Route::post('/students', [StudentController::class, 'store']);
