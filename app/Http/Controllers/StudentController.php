@@ -31,7 +31,17 @@ $validatedData =  $req->validate([
 
         return redirect('/students');
 
+    }
 
+
+    // Retrive Student List
+    function studentList(){
+
+        $students = Student::all();
+
+        return view('students', compact('students'));
+
+    
     }
 
 

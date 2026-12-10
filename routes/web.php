@@ -36,3 +36,6 @@ Route::get('/students', [StudentController::class, 'addStudentForm']);
 
 // Insert Student Data
 Route::post('/students', [StudentController::class, 'store']);
+
+// Get Student List
+Route::get('/students/list', [StudentController::class, 'studentList']);
