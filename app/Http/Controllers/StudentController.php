@@ -45,5 +45,11 @@ $validatedData =  $req->validate([
     }
 
 
+    // Edit Student
+    function edit($studentId){
+        
+    }
+
+
 
 }

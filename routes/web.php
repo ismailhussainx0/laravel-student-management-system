@@ -32,10 +32,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 Route::get('/dashboard', [AuthController::class, 'getDashboard'])->middleware('auth');
 
 // Get Add Student Form
-Route::get('/students', [StudentController::class, 'addStudentForm']);
+Route::get('/add-students', [StudentController::class, 'addStudentForm']);
 
 // Insert Student Data
 Route::post('/students', [StudentController::class, 'store']);
 
 // Get Student List
 Route::get('/students/list', [StudentController::class, 'studentList']);
+
+// Edit Student
+Route::get('/students/{ studentId }/edit', [StudentController::class, 'edit']);

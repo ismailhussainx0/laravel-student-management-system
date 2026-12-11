@@ -16,6 +16,7 @@
                 <th>Phone</th>
                 <th>Course</th>
                 <th>Batch</th>
+                <th>Action</th>
             </tr>
         </thead>
 
@@ -30,6 +31,11 @@
                 <td>{{ $student->phone }}</td>
                 <td>{{ $student->course }}</td>
                 <td>{{ $student->batch }}</td>
+
+                <!-- Edit Button -->
+                 <td>
+                    <a href="/students/{{$student->id}}/edit">Edit</a>
+                </td>
             </tr>
 
         @empty
