@@ -41,4 +41,4 @@ Route::post('/students', [StudentController::class, 'store']);
 Route::get('/students/list', [StudentController::class, 'studentList']);
 
 // Edit Student
-Route::get('/students/{ studentId }/edit', [StudentController::class, 'edit']);
+Route::get('/students/{studentId}/edit', [StudentController::class, 'edit']);

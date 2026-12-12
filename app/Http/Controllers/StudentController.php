@@ -48,6 +48,10 @@ $validatedData =  $req->validate([
     // Edit Student
     function edit($studentId){
         
+        $student = Student::find($studentId);
+
+        return view('edit-student', compact('student'));
+
     }
 
 
