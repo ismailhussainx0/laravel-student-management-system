@@ -55,5 +55,21 @@ $validatedData =  $req->validate([
     }
 
 
+    function update(Request $req, $studentId){
+
+        $validatedData = $req->validate([
+            'name' => ['required', 'min:3'],
+            'email' => ['required', 'unique:students,email'],
+            'phone' => ['required', 'digits:11'],
+            'course' => ['required', 'min:3'],
+            'batch' => ['required', 'min:3'],
+        ]);
+
+        // Studnet objectd
+        $student = Student::find($studentId);
+
+
+    }
+
 
 }

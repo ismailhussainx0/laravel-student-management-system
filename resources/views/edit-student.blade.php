@@ -8,7 +8,7 @@
 
     <h2>Edit Student</h2>
 
-    <form>
+    <form action="students/{{ $student->id }}/update" method="post">
 
         <label>Name:</label>
         <input type="text" name="name" value="{{ $student->name }}">
