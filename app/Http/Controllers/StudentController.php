@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 
 use App\Models\Student;
 
+// Rule Validation class
+use Illuminate\Validation\Rule;
+
 class StudentController extends Controller
 {
 
@@ -59,7 +62,7 @@ $validatedData =  $req->validate([
 
         $validatedData = $req->validate([
             'name' => ['required', 'min:3'],
-            'email' => ['required', 'unique:students,email'],
+            'email' => ['required', Rule::unique('students', 'email')->ignore($studentId)],
             'phone' => ['required', 'digits:11'],
             'course' => ['required', 'min:3'],
             'batch' => ['required', 'min:3'],
@@ -67,6 +70,10 @@ $validatedData =  $req->validate([
 
         // Studnet objectd
         $student = Student::find($studentId);
+
+        $student->update($validatedData);
+
+        return redirect('/students/list');
 
 
     }
