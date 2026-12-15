@@ -32,7 +32,7 @@ $validatedData =  $req->validate([
 
         Student::create($validatedData);
 
-        return redirect('/students');
+        return redirect('/students/list');
 
     }
 
@@ -68,13 +68,24 @@ $validatedData =  $req->validate([
             'batch' => ['required', 'min:3'],
         ]);
 
-        // Studnet objectd
+        // Studnet object
         $student = Student::find($studentId);
 
         $student->update($validatedData);
 
         return redirect('/students/list');
 
+    }
+
+
+    // Delete function
+    function delete($studentId){
+
+        $student = Student::find($studentId);
+
+        $student->delete();
+
+        return redirect('students/list');
 
     }
 

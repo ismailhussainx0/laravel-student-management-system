@@ -16,7 +16,8 @@
                 <th>Phone</th>
                 <th>Course</th>
                 <th>Batch</th>
-                <th>Action</th>
+                <th>Edit</th>
+                <th>Delete</th>
             </tr>
         </thead>
 
@@ -35,6 +36,11 @@
                 <!-- Edit Button -->
                  <td>
                     <a href="/students/{{$student->id}}/edit">Edit</a>
+                </td>
+
+                <!-- Delete button -->
+                 <td>
+                    <a href="/students/{{$student->id}}/delete">Delete</a>
                 </td>
             </tr>
 
