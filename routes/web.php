@@ -47,4 +47,4 @@ Route::get('/students/{studentId}/edit', [StudentController::class, 'edit']);
 Route::put('/students/{studentId}/update', [StudentController::class, 'update']);
 
 // Delete Student
-Route::get('/students/{studentId}/delete', [StudentController::class, 'delete']);
+Route::delete('/students/{studentId}/delete', [StudentController::class, 'delete']);
