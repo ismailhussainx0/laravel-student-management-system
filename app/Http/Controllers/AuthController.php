@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 
 use App\Models\User;
 
+use App\Models\Students;
+
+
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -101,7 +104,11 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
+        $totalStudents = Student::count();
 
+        $totalCourses = Student::distinct()->count('course');
+
+        $totalBatches = Student::distinct()->count('batch');
 
 
         return view('dashboard', compact('user'));
