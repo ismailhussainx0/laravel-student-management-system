@@ -1,59 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Registration</title>
-</head>
-<body>
+@extends('layout.app')
 
-    <h2>Create Account</h2>
 
-    <form action="/register" method="POST">
+@section('content')
+<div class="container d-flex justify-content-center align-items-center register-container">
 
-        @csrf
+    <div class="card register-card">
+        <div class="card-body p-4 p-md-5">
 
-        <label>Name:</label>
-        <input type="text" name="name" placeholder="Enter your name">
-        <br><br>
+            <h2 class="text-center register-title mb-2">
+                Create Account
+            </h2>
 
-        @error('name')
-            {{$message}}
-            <br><br>
-        @enderror
+            <p class="text-center text-muted mb-4">
+                Register to get started
+            </p>
 
-        <label>Email:</label>
-        <input type="email" name="email" placeholder="Enter your email">
-        <br><br>
+            <form action="/register" method="POST">
+                
+                @csrf
 
-         @error('email')
-            {{$message}}
-            <br>
-            <br>
-        @enderror
+                <!-- Name -->
+                <div class="mb-3">
+                    <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter your name"
+                        value="{{ old('name') }}"
+                    >
 
-        <label>Password:</label>
-        <input type="password" name="password" placeholder="Enter your password">
-        <br><br>
+                    @error('name')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
+                </div>
 
-         @error('password')
-            {{$message}}
-            <br>
-            <br>
-        @enderror
+                <!-- Email -->
+                <div class="mb-3">
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        value="{{ old('email') }}"
+                    >
 
-        <label>Confirm Password:</label>
-        <input type="password" name="confirm_password" placeholder="Confirm your password">
-        <br><br>
+                    @error('email')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
+                </div>
 
-         @error('confirm_password')
-            {{$message}}
-            <br>
-        @enderror
+                <!-- Password -->
+                <div class="mb-3">
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create a password"
+                    >
 
-        <button type="submit">Register</button>
+                    @error('password')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
+                </div>
 
-    </form>
+                <!-- Confirm Password -->
+                <div class="mb-3">
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        class="form-control"
+                        placeholder="Confirm your password"
+                    >
 
-</body>
-</html>
+                    @error('confirm_password')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="btn btn-primary w-100 register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="text-muted">Already have an account?</span>
+                <a href="/login" class="text-decoration-none fw-semibold">
+                    Login
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection
