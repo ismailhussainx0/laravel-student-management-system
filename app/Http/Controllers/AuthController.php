@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Models\User;
 
-use App\Models\Students;
+use App\Models\Student;
 
 
 use Illuminate\Support\Facades\Auth;
@@ -110,8 +110,17 @@ class AuthController extends Controller
 
         $totalBatches = Student::distinct()->count('batch');
 
+        $recentStudents = Student::latest()->take(5)->get();
 
-        return view('dashboard', compact('user'));
+        return view('dashboard', compact('user',
+        'totalStudents',
+        'totalCourses',
+        'totalCourses',
+        'totalBatches',
+        'recentStudents',
+        
+        
+        ));
     }
 
 }

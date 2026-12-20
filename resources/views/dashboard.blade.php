@@ -1,35 +1,39 @@
+
 @extends('layout.app')
 
 @section('content')
+
 <div class="dashboard-wrapper">
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <div class="sidebar-brand">
-            <span class="brand-icon">S</span>
-            <span>Student MS</span>
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <span>Student<span class="brand-light">MS</span></span>
         </div>
 
-        <p class="sidebar-label">MAIN MENU</p>
+        <div class="sidebar-menu">
+            <small class="menu-heading">MENU</small>
 
-        <a href="/dashboard" class="sidebar-link active">
-            <span>▦</span> Dashboard
-        </a>
+            <a href="/dashboard" class="menu-link active">
+                <span>▦</span> Dashboard
+            </a>
 
-        <a href="/students/list" class="sidebar-link">
-            <span>♙</span> All Students
-        </a>
+            <a href="/students/list" class="menu-link">
+                <span>♙</span> All Students
+            </a>
 
-        <a href="/add-students" class="sidebar-link">
-            <span>＋</span> Add Student
-        </a>
+            <a href="/add-students" class="menu-link">
+                <span>＋</span> Add Student
+            </a>
+        </div>
 
-        <div class="sidebar-bottom">
-            <div class="sidebar-user">
-                <div class="user-avatar">
+        <div class="sidebar-footer">
+            <div class="profile">
+                <div class="profile-avatar">
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 </div>
-                <div>
+                <div class="profile-info">
                     <strong>{{ $user->name }}</strong>
                     <small>Administrator</small>
                 </div>
@@ -37,126 +41,127 @@
 
             <form action="/logout" method="POST">
                 @csrf
-                <button type="submit" class="logout-btn">
+                <button type="submit" class="logout-button">
                     ↪ Logout
                 </button>
             </form>
         </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <!-- Main Area -->
+    <main class="main-area">
 
-        <!-- Top Navbar -->
-        <header class="top-navbar">
+        <header class="dashboard-header">
             <div>
                 <h4>Dashboard</h4>
                 <p>Welcome back, {{ $user->name }}!</p>
             </div>
 
-            <div class="top-user">
-                <div class="user-avatar">
-                    {{ strtoupper(substr($user->name, 0, 1)) }}
-                </div>
-                <span>{{ $user->name }}</span>
+            <div class="header-avatar">
+                {{ strtoupper(substr($user->name, 0, 1)) }}
             </div>
         </header>
 
-        <!-- Page Content -->
-        <div class="dashboard-content">
+        <div class="dashboard-body">
 
-            <div class="page-heading">
+            <div class="welcome-section">
                 <div>
                     <h2>Overview</h2>
-                    <p>Here's what's happening in your system.</p>
+                    <p>Here's what's happening in your student management system.</p>
                 </div>
 
-                <a href="/add-students" class="add-student-btn">
+                <a href="/add-students" class="primary-button">
                     + Add New Student
                 </a>
             </div>
 
-            <!-- Statistics Cards -->
-            <div class="stats-grid">
+            <!-- Statistics -->
+            <div class="row g-4 stats-row">
 
-                <div class="stat-card">
-                    <div class="stat-icon blue">♙</div>
-                    <p>Total Students</p>
-                    <h3>120</h3>
-                    <small>Registered students</small>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Students</span>
+                            <div class="stat-icon icon-blue">♙</div>
+                        </div>
+                        <h2>{{ $totalStudents }}</h2>
+                        <small>Registered students</small>
+                    </div>
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon green">✓</div>
-                    <p>Active Students</p>
-                    <h3>105</h3>
-                    <small>Currently enrolled</small>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Courses</span>
+                            <div class="stat-icon icon-purple">▤</div>
+                        </div>
+                        <h2>{{ $totalCourses }}</h2>
+                        <small>Available courses</small>
+                    </div>
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon purple">▤</div>
-                    <p>Total Courses</p>
-                    <h3>08</h3>
-                    <small>Available courses</small>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-icon orange">＋</div>
-                    <p>New Students</p>
-                    <h3>15</h3>
-                    <small>Recently registered</small>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Batches</span>
+                            <div class="stat-icon icon-orange">＋</div>
+                        </div>
+                        <h2>{{ $totalBatches }}</h2>
+                        <small>Registered batches</small>
+                    </div>
                 </div>
 
             </div>
 
             <!-- Recent Students -->
-            <div class="recent-section">
+            <div class="students-card">
 
-                <div class="section-heading">
+                <div class="students-heading">
                     <div>
-                        <h3>Recent Students</h3>
+                        <h5>Recent Students</h5>
                         <p>Latest student registrations</p>
                     </div>
 
-                    <a href="/students/list">View All</a>
+                    <a href="/students/list">View All →</a>
                 </div>
 
                 <div class="table-responsive">
-                    <table class="table dashboard-table">
+                    <table class="table students-table">
                         <thead>
                             <tr>
-                                <th>Student Name</th>
-                                <th>Email</th>
-                                <th>Course</th>
-                                <th>Batch</th>
-                                <th>Status</th>
+                                <th>STUDENT</th>
+                                <th>EMAIL</th>
+                                <th>COURSE</th>
+                                <th>BATCH</th>
                             </tr>
                         </thead>
 
                         <tbody>
-                            <tr>
-                                <td>Ahmed Ali</td>
-                                <td>ahmed@example.com</td>
-                                <td>Web Development</td>
-                                <td>Batch 01</td>
-                                <td><span class="status-badge">Active</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>Usman Khan</td>
-                                <td>usman@example.com</td>
-                                <td>PHP Laravel</td>
-                                <td>Batch 02</td>
-                                <td><span class="status-badge">Active</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>Ali Hassan</td>
-                                <td>ali@example.com</td>
-                                <td>JavaScript</td>
-                                <td>Batch 01</td>
-                                <td><span class="status-badge">Active</span></td>
-                            </tr>
+                            @forelse($recentStudents as $student)
+                                <tr>
+                                    <td>
+                                        <div class="student-name">
+                                            <div class="student-avatar">
+                                                {{ strtoupper(substr($student->name, 0, 1)) }}
+                                            </div>
+                                            <strong>{{ $student->name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>{{ $student->email }}</td>
+                                    <td>{{ $student->course }}</td>
+                                    <td>
+                                        <span class="batch-label">
+                                            {{ $student->batch }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="empty-message">
+                                        No students available.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -164,7 +169,6 @@
             </div>
 
         </div>
-
     </main>
 
 </div>

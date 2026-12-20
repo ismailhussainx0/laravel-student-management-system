@@ -1,0 +1,100 @@
+
+/* Students List Page */
+.students-table {
+    min-width: 850px;
+}
+
+.students-heading h5 {
+    font-size: 18px;
+    color: #202938;
+    margin-bottom: 6px;
+}
+
+.students-heading p {
+    font-size: 13px;
+}
+
+/* Table Hover */
+.students-table tbody td {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.students-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.student-name strong {
+    font-size: 13px;
+}
+
+/* Edit and Delete Buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.edit-button {
+    background: #edf1ff;
+    color: #5277f7;
+}
+
+.edit-button:hover {
+    background: #dce5ff;
+    color: #3658bd;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #df5555;
+}
+
+.delete-button:hover {
+    background: #ffe0e0;
+    color: #c52e2e;
+}
+
+/* Students List Responsive */
+@media (max-width: 768px) {
+    .students-table {
+        min-width: 850px;
+    }
+
+    .students-heading h5 {
+        font-size: 16px;
+    }
+
+    .students-heading p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .students-card {
+        border-radius: 10px;
+    }
+
+    .students-table thead th,
+    .students-table tbody td {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+}

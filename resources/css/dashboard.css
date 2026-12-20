@@ -1,0 +1,101 @@
+
+/* Dashboard Welcome Button */
+.primary-button {
+    text-decoration: none;
+    background: #5277f7;
+    color: #fff;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: #3d61df;
+    color: #fff;
+}
+
+/* Statistics Cards */
+.stats-row {
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 23px;
+    height: 100%;
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(30, 50, 90, .06);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #788397;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.icon-blue {
+    color: #5277f7;
+    background: #edf1ff;
+}
+
+.icon-purple {
+    color: #9463df;
+    background: #f3edff;
+}
+
+.icon-orange {
+    color: #e99a43;
+    background: #fff4e7;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin: 20px 0 5px;
+}
+
+.stat-card small {
+    color: #9aa3b2;
+    font-size: 12px;
+}
+
+/* Dashboard Responsive */
+@media (max-width: 992px) {
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-top {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-row {
+        row-gap: 15px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+}

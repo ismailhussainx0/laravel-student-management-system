@@ -10,7 +10,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Our CSS and JS -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css',
+          'resources/css/dashboard.css',
+          'resources/css/students.css',  
+          'resources/js/app.js'
+          ])
 </head>
 <body>
 

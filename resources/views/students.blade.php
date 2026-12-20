@@ -1,59 +1,173 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>All Students</title>
-</head>
-<body>
 
-    <h2>All Students</h2>
+@extends('layout.app')
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Course</th>
-                <th>Batch</th>
-                <th>Edit</th>
-                <th>Delete</th>
-            </tr>
-        </thead>
+@section('content')
 
-        <tbody>
+<div class="dashboard-wrapper">
 
-        @forelse($students as $student)
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-            <tr>
-                <td>{{ $student->id }}</td>
-                <td>{{ $student->name }}</td>
-                <td>{{ $student->email }}</td>
-                <td>{{ $student->phone }}</td>
-                <td>{{ $student->course }}</td>
-                <td>{{ $student->batch }}</td>
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <span>Student<span class="brand-light">MS</span></span>
+        </div>
 
-                <!-- Edit Button -->
-                 <td>
-                    <a href="/students/{{$student->id}}/edit">Edit</a>
-                </td>
+        <div class="sidebar-menu">
+            <small class="menu-heading">MENU</small>
 
-                <!-- Delete button -->
-                 <td>
-                    <a href="/students/{{$student->id}}/delete">Delete</a>
-                </td>
-            </tr>
+            <a href="/dashboard" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
 
-        @empty
+            <a href="/students/list" class="menu-link active">
+                <span>♙</span> All Students
+            </a>
 
-            <tr>
-                <td colspan="6">No Students Found</td>
-            </tr>
+            <a href="/add-students" class="menu-link">
+                <span>＋</span> Add Student
+            </a>
+        </div>
 
-        @endforelse
+        <div class="sidebar-footer">
+            <a href="/dashboard" class="menu-link">
+                ← Back to Dashboard
+            </a>
+        </div>
 
-        </tbody>
-    </table>
+    </aside>
 
-</body>
-</html>
+    <!-- Main Content -->
+    <main class="main-area">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <h4>All Students</h4>
+                <p>Manage your registered students</p>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+
+            <!-- Page Heading -->
+            <div class="welcome-section">
+                <div>
+                    <h2>Students List</h2>
+                    <p>View and manage all student records.</p>
+                </div>
+
+                <a href="/add-students" class="primary-button">
+                    + Add New Student
+                </a>
+            </div>
+
+            <!-- Student List Card -->
+            <div class="students-card">
+
+                <div class="students-heading">
+                    <div>
+                        <h5>Registered Students</h5>
+                        <p>
+                            Total {{ $students->count() }} students found
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table students-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>STUDENT</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>COURSE</th>
+                                <th>BATCH</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @forelse($students as $student)
+
+                                <tr>
+                                    <td>{{ $student->id }}</td>
+
+                                    <td>
+                                        <div class="student-name">
+                                            <div class="student-avatar">
+                                                {{ strtoupper(substr($student->name, 0, 1)) }}
+                                            </div>
+
+                                            <strong>{{ $student->name }}</strong>
+                                        </div>
+                                    </td>
+
+                                    <td>{{ $student->email }}</td>
+
+                                    <td>{{ $student->phone }}</td>
+
+                                    <td>{{ $student->course }}</td>
+
+                                    <td>
+                                        <span class="batch-label">
+                                            {{ $student->batch }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="action-buttons">
+
+                                            <a href="/students/{{ $student->id }}/edit"
+                                               class="edit-button">
+                                                Edit
+                                            </a>
+
+                                            <form action="/students/{{ $student->id }}/delete"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Are you sure you want to delete this student?')">
+
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit" class="delete-button">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            @empty
+
+                                <tr>
+                                    <td colspan="7" class="empty-message">
+                                        No students found.
+                                        <a href="/add-students">Add your first student</a>
+                                    </td>
+                                </tr>
+
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+@endsection
