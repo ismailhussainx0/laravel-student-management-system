@@ -1,78 +1,194 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-    <!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
 
-    <h2>Add New Student</h2>
+@extends('layout.app')
 
-    <form action="/students" method="POST">
-        @csrf
+@section('content')
 
-        <label>Name:</label>
-        <input type="text" name="name">
+<div class="dashboard-wrapper">
 
-        @error('name')
-            <p>{{ $message }}</p>
-        @enderror
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <br><br>
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <span>Student<span class="brand-light">Hub</span></span>
+        </div>
 
-        <label>Email:</label>
-        <input type="email" name="email">
+        <div class="sidebar-menu">
+            <span class="menu-heading">MAIN MENU</span>
 
-        @error('email')
-            <p>{{ $message }}</p>
-        @enderror
+            <a href="/dashboard" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
 
-        <br><br>
+            <a href="/students/list" class="menu-link">
+                <span>♙</span> All Students
+            </a>
 
-        <label>Phone:</label>
-        <input type="text" name="phone">
+            <a href="/add-students" class="menu-link active">
+                <span>＋</span> Add Student
+            </a>
+        </div>
 
-        @error('phone')
-            <p>{{ $message }}</p>
-        @enderror
+        <div class="sidebar-footer">
+            <div class="profile">
+                <div class="profile-avatar">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                </div>
 
-        <br><br>
+                <div class="profile-info">
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
 
-        <label>Course:</label>
-        <input type="text" name="course">
+            <form action="/logout" method="POST">
+                @csrf
+                <button type="submit" class="logout-button">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
 
-          @error('course')
-            <p>{{ $message }}</p>
-        @enderror
+    </aside>
 
+    <!-- Main Area -->
+    <main class="main-area">
 
-        <br><br>
+        <header class="dashboard-header">
+            <div>
+                <h4>Add Student</h4>
+                <p>Create a new student record</p>
+            </div>
+        </header>
 
-        <label>Batch:</label>
-        <input type="text" name="batch">
+        <div class="dashboard-body">
 
-          @error('batch')
-            <p>{{ $message }}</p>
-        @enderror
+            <div class="welcome-section">
+                <div>
+                    <h2>Add New Student</h2>
+                    <p>Enter the student's information below.</p>
+                </div>
 
-        <br><br>
+                <a href="/students/list" class="back-button">
+                    ← Back to Students
+                </a>
+            </div>
 
-        <button type="submit">Add Student</button>
-    </form>
+            <div class="form-card">
 
-</body>
-</html>
+                <div class="form-card-heading">
+                    <div>
+                        <h5>Student Information</h5>
+                        <p>Fill in all the required details.</p>
+                    </div>
+                    <div class="form-icon">＋</div>
+                </div>
 
+                <form action="/students" method="POST">
+                    @csrf
 
+                    <div class="student-form-grid">
 
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                value="{{ old('name') }}"
+                                placeholder="Enter student name"
+                                class="@error('name') is-invalid @enderror"
+                            >
 
-</body>
-</html>
+                            @error('name')
+                                <small class="error-message">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                placeholder="Enter email address"
+                                class="@error('email') is-invalid @enderror"
+                            >
+
+                            @error('email')
+                                <small class="error-message">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                value="{{ old('phone') }}"
+                                placeholder="Enter phone number"
+                                class="@error('phone') is-invalid @enderror"
+                            >
+
+                            @error('phone')
+                                <small class="error-message">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <input
+                                type="text"
+                                id="course"
+                                name="course"
+                                value="{{ old('course') }}"
+                                placeholder="e.g. Laravel, MERN"
+                                class="@error('course') is-invalid @enderror"
+                            >
+
+                            @error('course')
+                                <small class="error-message">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label for="batch">Batch</label>
+                            <input
+                                type="text"
+                                id="batch"
+                                name="batch"
+                                value="{{ old('batch') }}"
+                                placeholder="e.g. Batch 2026"
+                                class="@error('batch') is-invalid @enderror"
+                            >
+
+                            @error('batch')
+                                <small class="error-message">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="/students/list" class="cancel-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="submit-button">
+                            + Add Student
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+@endsection

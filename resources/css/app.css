@@ -505,3 +505,169 @@ body {
         padding: 12px;
     }
 }
+
+
+
+/* Add student form */
+
+/* Add Student Form */
+
+.back-button {
+    text-decoration: none;
+    color: #5277f7;
+    background: #edf1ff;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 28px;
+    max-width: 900px;
+}
+
+.form-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f5;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.form-card-heading h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-card-heading p {
+    color: #929cad;
+    font-size: 13px;
+    margin: 0;
+}
+
+.form-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #edf1ff;
+    color: #5277f7;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.student-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344054;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #344054;
+    transition: .2s;
+}
+
+.form-group input:focus {
+    border-color: #5277f7;
+    box-shadow: 0 0 0 3px rgba(82, 119, 247, .10);
+}
+
+.form-group input::placeholder {
+    color: #a5adbb;
+}
+
+.form-group input.is-invalid {
+    border-color: #df5555;
+}
+
+.error-message {
+    color: #df5555;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #edf0f5;
+    padding-top: 22px;
+    margin-top: 30px;
+}
+
+.cancel-button,
+.submit-button {
+    padding: 11px 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-button {
+    color: #667085;
+    background: #f2f4f7;
+}
+
+.submit-button {
+    border: none;
+    background: #5277f7;
+    color: #fff;
+}
+
+.submit-button:hover {
+    background: #3d61df;
+}
+
+/* Add Form Responsive */
+
+@media (max-width: 768px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .student-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-card {
+        padding: 15px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .submit-button {
+        text-align: center;
+    }
+}
