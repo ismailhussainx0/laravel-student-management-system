@@ -38,9 +38,18 @@ $validatedData =  $req->validate([
 
 
     // Retrive Student List
-    function studentList(){
+    function studentList(Request $req){
 
-        $students = Student::all();
+        // Search functionality
+        $search = $req->input('search');
+
+        if($search){
+
+            $students = Student::where('name', 'LIKE', "%$search%")->get();
+
+        }else{
+            $students = Student::all();
+        }
 
         return view('students', compact('students'));
 

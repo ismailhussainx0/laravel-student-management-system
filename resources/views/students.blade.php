@@ -65,14 +65,32 @@
             <!-- Student List Card -->
             <div class="students-card">
 
-                <div class="students-heading">
-                    <div>
-                        <h5>Registered Students</h5>
-                        <p>
-                            Total {{ $students->count() }} students found
-                        </p>
-                    </div>
+            <div class="students-heading">
+
+                <div>
+                    <h5>Registered Students</h5>
+                    <p>
+                        Total {{ $students->count() }} students found
+                    </p>
                 </div>
+
+                <form action="/students/list" method="Get">
+                    
+                    <input 
+                    type="text"
+                    name="search"
+                    value="{{ request('search') }}"
+                    placeholder="Search Here..."
+                    >
+
+                    <button type="submit">Search</button>
+
+
+
+                </form>
+
+            </div>
+
 
                 <div class="table-responsive">
 
