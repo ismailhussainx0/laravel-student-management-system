@@ -32,19 +32,19 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 Route::get('/dashboard', [AuthController::class, 'getDashboard'])->middleware('auth');
 
 // Get Add Student Form
-Route::get('/add-students', [StudentController::class, 'addStudentForm']);
+Route::get('/add-students', [StudentController::class, 'addStudentForm'])->middleware('auth');
 
 // Insert Student Data
-Route::post('/students', [StudentController::class, 'store']);
+Route::post('/students', [StudentController::class, 'store'])->middleware('auth');
 
 // Get Student List
-Route::get('/students/list', [StudentController::class, 'studentList']);
+Route::get('/students/list', [StudentController::class, 'studentList'])->middleware('auth');
 
 // Edit Student
-Route::get('/students/{studentId}/edit', [StudentController::class, 'edit']);
+Route::get('/students/{studentId}/edit', [StudentController::class, 'edit'])->middleware('auth');
 
 // Update Student
-Route::put('/students/{studentId}/update', [StudentController::class, 'update']);
+Route::put('/students/{studentId}/update', [StudentController::class, 'update'])->middleware('auth');
 
 // Delete Student
-Route::delete('/students/{studentId}/delete', [StudentController::class, 'delete']);
+Route::delete('/students/{studentId}/delete', [StudentController::class, 'delete'])->middleware('auth');
