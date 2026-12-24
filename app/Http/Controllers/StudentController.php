@@ -45,10 +45,15 @@ $validatedData =  $req->validate([
 
         if($search){
 
-            $students = Student::where('name', 'LIKE', "%$search%")->get();
+            $students = Student::where('name', 'LIKE', "%$search%")
+            ->orWhere('email', 'LIKE', "%$search%")
+            ->orWhere('phone', 'LIKE', "%$search%")
+            ->orWhere('course', 'LIKE', "%$search%")
+            ->orWhere('batch', 'LIKE', "%$search%")
+            ->paginate(10);
 
         }else{
-            $students = Student::all();
+            $students = Student::paginate(10);
         }
 
         return view('students', compact('students'));
